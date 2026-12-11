@@ -24,14 +24,11 @@ export const useServiceSchema = () => {
       name: z.string().min(1, t("serviceNameRequired")),
       type: z.enum(["http", "ping", "tcp", "dns"]),
       url: z.string()
+        .trim()
         .min(1, t("urlDomainHostRequired"))
         .refine(
           (value) => !/\s/.test(value),
           t("spacesNotAllowed")
-        )
-        .refine(
-          (value) => value.trim().length > 0,
-          t("enterValidUrlHostnameDomain")
         ),
       port: z.string().optional(),
       interval: z.string(),

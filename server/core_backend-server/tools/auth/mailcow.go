@@ -75,7 +75,7 @@ func (p *Mailcow) FetchAuthUser(token *oauth2.Token) (*AuthUser, error) {
 
 	user.Expiry, _ = types.ParseDateTime(token.Expiry)
 
-	// mailcow usernames are usually just the email adresses, so we just take the part in front of the @
+	// mailcow usernames are usually just the email addresses, so we just take the part in front of the @
 	if strings.Contains(user.Username, "@") {
 		user.Username = strings.Split(user.Username, "@")[0]
 	}
